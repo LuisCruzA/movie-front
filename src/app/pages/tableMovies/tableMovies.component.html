@@ -1,0 +1,50 @@
+<div class="container-fluid py-4">
+    <div class="row">
+      <div class="col-8">
+        <h1>Administrador de peliculas</h1>
+      </div>
+      <div class="col-2">
+        <div class="d-grid gap-2">
+          <button type="button" (click)="agregarPelicula()" class="btn btn-primary">
+            Agregar Pelicula
+          </button>
+        </div>
+      </div>
+      <div class="col-2">
+        <div class="d-grid gap-2">
+          <button type="button" class="btn btn-primary">
+            Visitar Tienda
+          </button>
+        </div>
+      </div>
+    </div>
+    <div class="table-responsive">
+      <table class="table table-dark table-hover align-middle">
+        <thead>
+          <tr>
+            <th scope="col">Poster</th>
+            <th scope="col">Titulo</th>
+            <th scope="col">Genero</th>
+            <th scope="col">Calificaciones</th>
+            <th scope="col">Opciones</th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (movie of movies; track movie.id){
+          <tr>
+            <td><img src="{{movie.poster_url}}" alt="{{movie.title}}" width="50"></td>
+            <td>{{movie.title}}</td>
+            <td>{{movie.genre}}</td>
+            <td>
+                {{movie.rating}}
+              </td>
+            <td>
+              <button class="btn btn-sm btn-warning">Editar</button>
+              <button class="ms-2 btn btn-sm btn-danger" (click)="borrarPelicula(movie.id)">Eliminar</button>
+            </td>
+          </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+  </div>

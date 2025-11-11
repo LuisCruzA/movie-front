@@ -1,0 +1,71 @@
+<div class="p-5 d-flex justify-content-center align-items-center bg-dark min-vh-100">
+    <div class="border border-dark p-5 bg-primary rounded-4">
+      <form (ngSubmit)="saveMovie()">
+        <div class="mb-3">
+          <label class="form-label fw-bold">Poster</label>
+          <div class="input-group">
+            <input
+              [(ngModel)]="newMovie.poster_url"
+              type="text"
+              class="form-control rounded-4"
+              placeholder="URL del póster"
+              name="postUrl"
+            />
+          </div>
+  
+          <label class="form-label fw-bold mt-3">Título</label>
+          <input
+            [(ngModel)]="newMovie.title"
+            type="text"
+            class="form-control rounded-4"
+            placeholder="Título de la película"
+            name="title"
+          />
+  
+          <label class="form-label fw-bold mt-3">Género</label>
+          <input
+            [(ngModel)]="newMovie.genre"
+            type="text"
+            class="form-control rounded-4"
+            placeholder="Ej: Acción, Drama"
+            name="genre"
+          />
+  
+          <label class="form-label fw-bold mt-3">Año de estreno</label>
+          <input
+            [(ngModel)]="newMovie.releaseYear"
+            type="number"
+            class="form-control rounded-4"
+            placeholder="Ej: 2024"
+            name="releaseYear"
+          />
+  
+          <label class="form-label fw-bold mt-3">Calificación</label>
+          <input
+            [(ngModel)]="newMovie.rating"
+            type="number"
+            class="form-control rounded-4"
+            min="0"
+            max="10"
+            step="1"
+            placeholder="0 a 10"
+            name="rating"
+          />
+  
+          <label class="form-label fw-bold mt-3">Sinopsis</label>
+          <textarea
+            [(ngModel)]="newMovie.sinopsis"
+            class="form-control rounded-4"
+            rows="3"
+            name="sinopsis"
+          ></textarea>
+        </div>
+  
+        <div class="d-flex justify-content-center mt-4">
+          <button type="button" class="btn btn-danger me-3" >Cancelar</button>
+          <button type="submit" class="btn btn-success ms-3">Guardar</button>
+        </div>
+      </form>
+    </div>
+  </div>
+  
